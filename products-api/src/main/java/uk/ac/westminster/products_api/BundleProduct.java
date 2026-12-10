@@ -31,5 +31,12 @@ public class BundleProduct extends Product {
     public void setItems(List<Product> items) {
         this.items = items;
     }
+
+    @Override
+    public String getSummary() {
+        return "Bundle: " + getName()
+                + " | " + items.size() + " items"
+                + " | £" + getPrice();
+    }
 }
 
