@@ -1,0 +1,7 @@
+# Testing Notes — Tutorial 8
+
+**(a) What I tested and why:** `DigitalProductTest` and `PhysicalProductTest` check the price rule (no negative price) and the discount rule at its boundaries (rates 0, 1, -0.01 and 1.01, and the 20% shipping cap at 0.20 and 0.21); `ProductServiceTest` covers a success and a failure path for `findById` and `deleteProduct`, plus `addProduct`, `findByName` and `getAllSummaries`; `InMemoryProductRepositoryTest` checks id assignment, empty results and delete; and `ProductControllerTest` (`@WebMvcTest`) checks that `GET /products/99` returns 404 — and the boundary tests found a real bug: `applyDiscount` accepted rates like -0.01 and 1.01, which made products dearer or gave them a negative price, so I added a 0–1 check to both `DigitalProduct` and `PhysicalProduct`.
+
+**(b) Why the repository is mocked:** In `ProductServiceTest` the `ProductRepository` is a Mockito `@Mock` injected through the constructor with `@InjectMocks`, so a failing test points at a business rule in `ProductService` rather than at storage, and `verify(repository, never()).delete(any())` in `shouldNotDeleteWhenProductDoesNotExist` proves the service refuses to delete a product that does not exist.
+
+**(c) Coverage:** The JaCoCo report shows `ProductService` and `InMemoryProductRepository` at 100% line coverage and `DigitalProduct` at 87%; still untested are `BundleProduct` (33%), the `Customer`/`Person`/`Address` classes (0%) and most `ProductController` endpoints other than `GET /products/{id}` (40%).
