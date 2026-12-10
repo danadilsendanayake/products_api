@@ -35,6 +35,9 @@ public class DigitalProduct extends Product implements Discountable {
 
     @Override
     public void applyDiscount(double rate) {
+        if (rate < 0 || rate > 1) {
+            throw new IllegalArgumentException("Discount rate must be between 0 and 1");
+        }
         // Nothing is shipped, so the full rate applies.
         this.discountedPrice = getPrice() * (1 - rate);
     }
