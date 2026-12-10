@@ -1,7 +1,5 @@
-
 package uk.ac.westminster.products_api;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -10,8 +8,12 @@ import java.util.List;
 @RequestMapping("/products")
 public class ProductController {
 
-    @Autowired
-    private ProductService productService;
+    private final ProductService productService;
+
+    // Constructor injection: no @Autowired needed with a single constructor.
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
     @GetMapping
     public List<Product> getAllProducts() {
@@ -40,7 +42,7 @@ public class ProductController {
         return productService.findByName(name);
     }
 
-    @GetMapping("/products/summaries")
+    @GetMapping("/summaries")
     public List<String> getSummaries() {
         return productService.getAllSummaries();
     }
