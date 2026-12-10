@@ -3,7 +3,6 @@ package uk.ac.westminster.products_api;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ProductService {
@@ -25,11 +24,15 @@ public class ProductService {
         return repository.save(product);
     }
 
-    public Optional<Product> getProductById(Long id) {
-        return repository.findById(id);
+    // Returns the product, or throws if no product has this id.
+    public Product findById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
+    // Throws if the product does not exist, so nothing is deleted by mistake.
     public void deleteProduct(Long id) {
+        findById(id);
         repository.delete(id);
     }
 

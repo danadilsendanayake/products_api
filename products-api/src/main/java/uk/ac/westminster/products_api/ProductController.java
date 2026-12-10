@@ -22,7 +22,7 @@ public class ProductController {
 
     @GetMapping("/{id}")
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id).orElse(null);
+        return productService.findById(id); // 404 if not found
     }
 
     // Temporary: Product is abstract, so Jackson can't build one from JSON.
